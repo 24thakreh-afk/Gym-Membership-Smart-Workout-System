@@ -1,0 +1,34 @@
+GYM MEMBERSHIP SYSTEM — CONTROLLED QA TEST BUILD
+
+Purpose
+This is a separate test build based on the supplied Gym Membership project. It contains three explicitly documented, intentional validation defects for QA demonstration. Do not deploy this test build or use real payment details. The original project is not modified.
+
+BUG 1 — Card checksum is not validated
+Steps:
+1. Run `python app.py` and log in with the demo member account shown in README.txt (if present) or register a test member.
+2. Start a membership purchase.
+3. Enter card number 1111111111111111, expiry 12/2030 (or any future MM/YYYY), and CVV 123.
+4. Submit.
+Expected: invalid card checksum should be rejected before simulated payment success.
+Actual in this test build: the number passes the 16-digit length check and may be accepted by the mock gateway.
+
+BUG 2 — Expiry format validation is too permissive
+Steps:
+1. Start a membership purchase and reach payment.
+2. Enter a 16-digit card number other than 4000000000000002, expiry 1/2030, and CVV 123.
+3. Submit.
+Expected: reject because the field requires MM/YYYY (two-digit month).
+Actual in this test build: the parser accepts 1/2030 as month 1, year 2030.
+
+BUG 3 — Two-digit expiry year is accepted despite MM/YYYY instructions
+Steps:
+1. Start a membership purchase and reach payment.
+2. Enter a 16-digit card number other than 4000000000000002, expiry 12/30, and CVV 123.
+3. Submit.
+Expected: reject because the field requires four-digit year YYYY.
+Actual in this test build: the code converts 30 to 2030 and accepts it if not expired.
+
+Important notes:
+- These are deliberately seeded defects in a QA-only copy so they can be reproduced immediately. They should be reported as seeded test defects, not falsely represented as defects discovered independently.
+- The payment feature is a mock/demo flow, not a real payment gateway. Never use real card details.
+- The test app creates/uses a local gym_membership.db in this extracted folder. Keep the folder separate from the original project.
