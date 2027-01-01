@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Member Registration</h1>
+    <p class="info-text">Create your account to manage your gym membership.</p>
+
+    <form method="post">
+        <div class="form-group">
+            <label for="full_name">Full Name</label>
+            <input id="full_name" type="text" name="full_name"
+                   value="{{ values.get('full_name', '') }}" required>
+            {% if errors.get('full_name') %}
+                <p class="error-message">{{ errors['full_name'] }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input id="email" type="email" name="email"
+                   value="{{ values.get('email', '') }}" required>
+            {% if errors.get('email') %}
+                <p class="error-message">{{ errors['email'] }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input id="phone" type="text" name="phone"
+                   value="{{ values.get('phone', '') }}" required>
+            {% if errors.get('phone') %}
+                <p class="error-message">{{ errors['phone'] }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password (minimum 8 characters)</label>
+            <input id="password" type="password" name="password" required>
+            {% if errors.get('password') %}
+                <p class="error-message">{{ errors['password'] }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="confirm_password">Confirm Password</label>
+            <input id="confirm_password" type="password" name="confirm_password" required>
+            {% if errors.get('confirm_password') %}
+                <p class="error-message">{{ errors['confirm_password'] }}</p>
+            {% endif %}
+        </div>
+
+        <button type="submit">Create Account</button>
+    </form>
+
+    <p class="info-text">Already have an account?
+        <a href="{{ url_for('login') }}">Login here</a>
+    </p>
+</div>
+{% endblock %}

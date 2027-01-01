@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Trainer Dashboard{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Trainer Dashboard</h1>
+    <p class="info-text">Welcome, {{ user['full_name'] }}. Here is the member list.</p>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Plan</th>
+            <th>Expiry Date</th>
+            <th>Status</th>
+        </tr>
+
+        {% for member in members %}
+        <tr>
+            <td>{{ member['full_name'] }}</td>
+            <td>{{ member['email'] }}</td>
+            <td>{{ member['phone'] }}</td>
+            <td>{{ member['plan'] or '-' }}</td>
+            <td>{{ member['expiry_date'] or '-' }}</td>
+            <td>{{ member['status'] or 'No membership' }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

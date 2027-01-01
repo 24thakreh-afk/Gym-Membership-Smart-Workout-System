@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Membership Status{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Membership Status</h1>
+
+    {% if membership %}
+        <p><strong>Plan:</strong> {{ membership['plan'] }}</p>
+        <p><strong>Start Date:</strong> {{ membership['start_date'] }}</p>
+        <p><strong>Expiry Date:</strong> {{ membership['expiry_date'] }}</p>
+        <p><strong>Status:</strong> Active</p>
+        <a class="button" href="{{ url_for('renew') }}">Renew Membership</a>
+    {% else %}
+        <p class="info-text">You do not have an active membership.</p>
+        <a class="button" href="{{ url_for('purchase') }}">Purchase Membership</a>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h2>Membership History</h2>
+    <table>
+        <tr>
+            <th>Plan</th>
+            <th>Start Date</th>
+            <th>Expiry Date</th>
+            <th>Status</th>
+            <th>Receipt</th>
+            <th>Amount</th>
+        </tr>
+
+        {% for item in history %}
+        <tr>
+            <td>{{ item['plan'] }}</td>
+            <td>{{ item['start_date'] }}</td>
+            <td>{{ item['expiry_date'] }}</td>
+            <td>{{ item['status'] }}</td>
+            <td>{{ item['receipt'] or '-' }}</td>
+            <td>{{ item['amount'] or '-' }}</td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6">No membership history found.</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Membership Plans{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Gym Membership Plans</h1>
+    <p>Compare the plans, included facilities, and weekly exercise schedules before choosing a membership.</p>
+    <p class="info-text">Exercise intensity should be adjusted to your fitness level. Take rest when needed.</p>
+</div>
+
+{% for name, plan in plans.items() %}
+<div class="card">
+    <h2>{{ name }} Plan</h2>
+    <h1>₹{{ "{:,.0f}".format(plan['price']) }}</h1>
+    <p><strong>Duration:</strong> {{ plan['duration'] }}</p>
+    <h3>Facilities and features</h3>
+    <ul>{% for feature in plan['features'] %}<li>{{ feature }}</li>{% endfor %}</ul>
+    <h3>Seven-day exercise schedule</h3>
+    <table>
+        <tr><th>Day</th><th>Exercises</th></tr>
+        {% for day, exercise in plan['schedule'] %}
+        <tr><td>{{ day }}</td><td>{{ exercise }}</td></tr>
+        {% endfor %}
+    </table>
+    {% if session.get('role') == 'Member' %}
+        <a class="button" href="{{ url_for('purchase') }}">Choose a Plan</a>
+    {% elif not session.get('user_id') %}
+        <a class="button" href="{{ url_for('login') }}">Login to Purchase</a>
+    {% endif %}
+</div>
+{% endfor %}
+{% endblock %}

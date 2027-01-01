@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Purchase Membership{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Purchase Membership</h1>
+    <p class="info-text">Choose a plan. Each plan includes facilities and a seven-day exercise schedule.</p>
+    <form method="post">
+        {% for name, plan in plans.items() %}
+        <div class="card">
+            <label>
+                <input style="width:auto;" type="radio" name="plan" value="{{ name }}" required>
+                <strong>{{ name }} Plan — ₹{{ "{:,.0f}".format(plan['price']) }} ({{ plan['duration'] }})</strong>
+            </label>
+            <h3>Facilities and features</h3>
+            <ul>{% for feature in plan['features'] %}<li>{{ feature }}</li>{% endfor %}</ul>
+            <h3>Weekly exercise schedule</h3>
+            <table>
+                <tr><th>Day</th><th>Exercises</th></tr>
+                {% for day, exercise in plan['schedule'] %}<tr><td>{{ day }}</td><td>{{ exercise }}</td></tr>{% endfor %}
+            </table>
+        </div>
+        {% endfor %}
+        <button type="submit">Continue to Payment</button>
+    </form>
+</div>
+{% endblock %}

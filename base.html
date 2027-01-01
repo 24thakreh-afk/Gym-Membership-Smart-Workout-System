@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gym Membership System{% endblock %}</title>
+
+    <style>
+        /* Basic page settings */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f6f4;
+            color: #26352d;
+        }
+
+        /* Top navigation bar */
+        .navbar {
+            background-color: #176b45;
+            padding: 16px 7%;
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+
+        .brand {
+            font-size: 20px;
+            margin-right: auto;
+        }
+
+        /* Main content area */
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 35px auto;
+        }
+
+        .card {
+            background-color: white;
+            padding: 28px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        h1, h2, h3 {
+            color: #176b45;
+        }
+
+        h1 {
+            margin-top: 0;
+        }
+
+        /* Form fields */
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd8cf;
+            border-radius: 6px;
+            font-size: 15px;
+            margin-top: 5px;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #9ed5b5;
+            border-color: #176b45;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        /* Buttons and links */
+        button, .button {
+            display: inline-block;
+            background-color: #176b45;
+            color: white;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button:hover, .button:hover {
+            background-color: #105536;
+        }
+
+        .logout-button {
+            background-color: #a83232;
+        }
+
+        .logout-button:hover {
+            background-color: #852424;
+        }
+
+        /* Messages and tables */
+        .message {
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            background-color: #e4f5e9;
+            border: 1px solid #b6dfc2;
+        }
+
+        .error-message {
+            background-color: #fff0f0;
+            border: 1px solid #e6b8b8;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            background-color: white;
+        }
+
+        th, td {
+            padding: 11px;
+            border: 1px solid #d9e3dc;
+            text-align: left;
+        }
+
+        th {
+            background-color: #e3f2e8;
+        }
+
+        .info-text {
+            color: #5d6c63;
+            line-height: 1.6;
+        }
+
+        /* Layout for dashboard summary cards */
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 14px 5%;
+            }
+
+            .container {
+                width: 94%;
+                margin-top: 20px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a class="brand" href="{{ url_for('index') }}">Gym Membership System</a>
+
+        {% if session.get('user_id') %}
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+
+            {% if session.get('role') == 'Member' %}
+                <a href="{{ url_for('plans_page') }}">Membership Plans</a>
+                <a href="{{ url_for('membership_status') }}">Membership Status</a>
+                <a href="{{ url_for('purchase') }}">Purchase Plan</a>
+            {% endif %}
+
+            <form method="post" action="{{ url_for('logout') }}">
+                <button class="logout-button" type="submit">Logout</button>
+            </form>
+        {% else %}
+            <a href="{{ url_for('plans_page') }}">Membership Plans</a>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+    </nav>
+
+    <main class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

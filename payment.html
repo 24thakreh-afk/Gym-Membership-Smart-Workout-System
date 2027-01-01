@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Payment{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Payment (Demo)</h1>
+    <p><strong>Plan:</strong> {{ plan }}</p>
+    <p><strong>Amount:</strong> Rs. {{ details['price'] }}</p>
+    <p class="error-message">This is a simulated payment page. Do not enter real card details.</p>
+
+    <form method="post">
+        <div class="form-group">
+            <label for="card_number">Card Number (16 digits)</label>
+            <input id="card_number" type="text" name="card_number" required>
+            {% if errors.get('card_number') %}
+                <p class="error-message">{{ errors['card_number'] }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="expiry">Expiry (MM/YYYY)</label>
+            <input id="expiry" type="text" name="expiry" placeholder="12/2028" required>
+            {% if errors.get('expiry') %}
+                <p class="error-message">{{ errors['expiry'] }}</p>
+            {% endif %}
+        </div>
+
+        <div class="form-group">
+            <label for="cvv">CVV</label>
+            <input id="cvv" type="password" name="cvv" maxlength="3" required>
+            {% if errors.get('cvv') %}
+                <p class="error-message">{{ errors['cvv'] }}</p>
+            {% endif %}
+        </div>
+
+        <button type="submit">Pay Now</button>
+    </form>
+
+    <p class="info-text">Test success card: 4111111111111111</p>
+    <p class="info-text">Test declined card: 4000000000000002</p>
+</div>
+{% endblock %}

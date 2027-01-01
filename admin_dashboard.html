@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Admin Dashboard</h1>
+
+    <div class="dashboard-cards">
+        <div class="card">
+            <h3>Successful Payments</h3>
+            <h2>{{ totals['count'] }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Demo Revenue</h3>
+            <h2>Rs. {{ totals['revenue'] }}</h2>
+        </div>
+    </div>
+
+    <h2>Users and Memberships</h2>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Plan</th>
+            <th>Expiry Date</th>
+            <th>Status</th>
+        </tr>
+
+        {% for member in members %}
+        <tr>
+            <td>{{ member['full_name'] }}</td>
+            <td>{{ member['email'] }}</td>
+            <td>{{ member['role'] }}</td>
+            <td>{{ member['plan'] or '-' }}</td>
+            <td>{{ member['expiry_date'] or '-' }}</td>
+            <td>{{ member['status'] or '-' }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
